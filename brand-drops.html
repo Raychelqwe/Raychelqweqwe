@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBSIDIAN — Luxury Streetwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #080808;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --gold: #C8A96E;
+    --gold-dim: #8a7249;
+    --cream: #F0EDE6;
+    --cream-dim: #a09a91;
+    --white: #ffffff;
+    --border: rgba(200,169,110,0.18);
+    --border-dim: rgba(200,169,110,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    border-bottom: 1px solid var(--border-dim);
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--cream-dim);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(200,169,110,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--cream);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--cream-dim);
+    max-width: 400px;
+    margin: 0 auto 3rem;
+  }
+
+  .hero-scroll {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-top: auto;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 1rem 0;
+    background: var(--bg2);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-track span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    padding: 0 3rem;
+  }
+
+  .marquee-track span::after {
+    content: '◆';
+    margin-left: 3rem;
+    color: var(--border);
+  }
+
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SECTION */
+  .section-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    color: var(--cream);
+  }
+
+  /* PRODUCT GRID */
+  .products {
+    padding: 0 2rem 6rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .product-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border-dim);
+    margin-bottom: 0;
+  }
+
+  .product-row:last-child { border-bottom: 1px solid var(--border-dim); }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-dim);
+    transition: background 0.4s;
+  }
+
+  .product-card:last-child { border-right: none; }
+  .product-card:hover { background: var(--bg2); }
+
+  .product-image-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--bg3);
+  }
+
+  .product-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: grayscale(20%);
+  }
+
+  .product-card:hover .product-image-wrap img {
+    transform: scale(1.04);
+    filter: grayscale(0%);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    background: rgba(8,8,8,0.8);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .product-number {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(200,169,110,0.12);
+    line-height: 1;
+  }
+
+  .product-info {
+    padding: 2rem 2.5rem 2.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .product-desc {
+    font-size: 0.82rem;
+    color: var(--cream-dim);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .product-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .spec-item {
+    padding: 0.7rem 1rem;
+    border-right: 1px solid var(--border-dim);
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .spec-item:nth-child(2n) { border-right: none; }
+  .spec-item:nth-last-child(-n+2) { border-bottom: none; }
+
+  .spec-key {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .spec-val {
+    font-size: 0.78rem;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* FEATURED ITEM */
+  .featured {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .featured-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    margin-bottom: 0;
+  }
+
+  .featured-image {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--bg3);
+  }
+
+  .featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+
+  .featured-card:hover .featured-image img { transform: scale(1.03); }
+
+  .featured-content {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 1px solid var(--border);
+  }
+
+  .featured-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-dim);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .featured-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .featured-sub {
+    font-size: 0.8rem;
+    color: var(--cream-dim);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .specs-full {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border: 1px solid var(--border-dim);
+    margin-bottom: 2rem;
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .spec-row:last-child { border-bottom: none; }
+
+  .spec-row-key {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  .spec-row-val {
+    font-size: 0.78rem;
+    color: var(--cream);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--cream-dim);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .product-row { grid-template-columns: 1fr; }
+    .product-card { border-right: none; border-bottom: 1px solid var(--border-dim); }
+    .featured-card { grid-template-columns: 1fr; }
+    .featured-content { border-left: none; border-top: 1px solid var(--border); padding: 2rem; }
+    footer { flex-direction: column; gap: 1rem; padding: 2rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Obsidian</div>
+  <ul class="nav-links">
+    <li><a href="#collection">Коллекция</a></li>
+    <li><a href="#featured">Хайлайт</a></li>
+    <li><a href="#about">О нас</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">SS 2025 — Luxury Streetwear</div>
+  <h1 class="hero-title">Dressed<br>in <em>Dark</em></h1>
+  <p class="hero-sub">Избранные дропы. Vetements, Ackermann, Balenciaga, Alyx, Blumarine и другие.</p>
+  <div class="hero-scroll">↓ Прокрутить</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Vetements</span><span>Haider Ackermann</span><span>Nuklair</span><span>Balenciaga</span>
+    <span>1017 Alyx 9SM</span><span>Blumarine</span><span>Rick Owens</span><span>Maison Margiela</span>
+    <span>Vetements</span><span>Haider Ackermann</span><span>Nuklair</span><span>Balenciaga</span>
+    <span>1017 Alyx 9SM</span><span>Blumarine</span><span>Rick Owens</span><span>Maison Margiela</span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="section-header">
+    <div class="section-label">Ассортимент / 2025</div>
+    <h2 class="section-title">Коллекция</h2>
+  </div>
+
+  <div class="products">
+
+    <!-- Row 1 -->
+    <div class="product-row">
+
+      <!-- Vetements Cap -->
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <img src="https://image.goat.com/transform/v1/attachments/product_template_additional_pictures/images/100/544/226/original/742769_01.jpg.jpeg?width=750" alt="Vetements Cap">
+          <div class="product-badge">Vetements</div>
+          <div class="product-number">01</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Vetements</div>
+          <h3 class="product-name">Logo Cap</h3>
+          <p class="product-desc">Иконическая кепка Vetements из плотного хлопкового твила. Культовый логотип бренда, вышитый на передней панели. Шесть панелей, регулируемая застёжка сзади — signature-предмет уличного гардероба.</p>
+          <div class="product-specs">
+            <div class="spec-item"><div class="spec-key">Материал</div><div class="spec-val">100% хлопок</div></div>
+            <div class="spec-item"><div class="spec-key">Страна</div><div class="spec-val">Франция</div></div>
+            <div class="spec-item"><div class="spec-key">Декор</div><div class="spec-val">Вышивка лого</div></div>
+            <div class="spec-item"><div class="spec-key">Размер</div><div class="spec-val">One Size</div></div>
+          </div>
+          <div class="product-price">€ 290</div>
+        </div>
+      </div>
+
+      <!-- Ackermann Hoodie -->
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <img src="https://media-assets.grailed.com/prd/listing/31724149/8d7e9a214a764686983ef3188b2a7016?auto=format" alt="Haider Ackermann Hoodie">
+          <div class="product-badge">Ackermann</div>
+          <div class="product-number">02</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Haider Ackermann</div>
+          <h3 class="product-name">Hider Hoodie</h3>
+          <p class="product-desc">Объёмное худи из премиального флиса с характерным кроем Хайдера Акерманна. Оверсайз-силуэт, капюшон с утяжкой, рукава с разрезами на манжетах. Меланжевый тёмный колор.  Образец люксового деструктива.</p>
+          <div class="product-specs">
+            <div class="spec-item"><div class="spec-key">Материал</div><div class="spec-val">80% хлопок, 20% полиэстер</div></div>
+            <div class="spec-item"><div class="spec-key">Крой</div><div class="spec-val">Oversize</div></div>
+            <div class="spec-item"><div class="spec-key">Цвет</div><div class="spec-val">Charcoal / Black</div></div>
+            <div class="spec-item"><div class="spec-key">Размеры</div><div class="spec-val">XS — XL</div></div>
+          </div>
+          <div class="product-price">€ 780</div>
+        </div>
+      </div>
+
+    </div><!-- end row 1 -->
+
+    <!-- Row 2 -->
+    <div class="product-row">
+
+      <!-- Nuklair Jeans -->
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&q=80" alt="Nuklair Denim">
+          <div class="product-badge">Nuklair</div>
+          <div class="product-number">03</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Nuklair</div>
+          <h3 class="product-name">Distressed Denim</h3>
+          <p class="product-desc">Джинсы Nuklair — raw denim с характерными потёртостями ручной работы, нестандартным низом штанин и плотной посадкой. Российский андерграунд-бренд, строящий эстетику постсоветского деструктива.</p>
+          <div class="product-specs">
+            <div class="spec-item"><div class="spec-key">Ткань</div><div class="spec-val">Raw denim 12 oz</div></div>
+            <div class="spec-item"><div class="spec-key">Посадка</div><div class="spec-val">Slim straight</div></div>
+            <div class="spec-item"><div class="spec-key">Отделка</div><div class="spec-val">Ручные потёртости</div></div>
+            <div class="spec-item"><div class="spec-key">Размеры</div><div class="spec-val">26 — 36</div></div>
+          </div>
+          <div class="product-price">₽ 28 000</div>
+        </div>
+      </div>
+
+      <!-- Balenciaga Defender -->
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <img src="https://image.goat.com/transform/v1/attachments/product_template_additional_pictures/images/084/940/799/original/1004911_01.jpg.jpeg?width=750" alt="Balenciaga Defender">
+          <div class="product-badge">Balenciaga</div>
+          <div class="product-number">04</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Balenciaga</div>
+          <h3 class="product-name">Defender Boot</h3>
+          <p class="product-desc">Культовый ботинок Defender от Balenciaga — массивная монолитная подошва, грубая шнуровка, конструктивистский силуэт. Гибрид тактического ботинка и haute couture. Верх из зернистой кожи.</p>
+          <div class="product-specs">
+            <div class="spec-item"><div class="spec-key">Материал</div><div class="spec-val">Телячья кожа</div></div>
+            <div class="spec-item"><div class="spec-key">Подошва</div><div class="spec-val">Монолитный EVA</div></div>
+            <div class="spec-item"><div class="spec-key">Высота</div><div class="spec-val">До щиколотки</div></div>
+            <div class="spec-item"><div class="spec-key">Цвет</div><div class="spec-val">Black / Dirty White</div></div>
+          </div>
+          <div class="product-price">€ 1 150</div>
+        </div>
+      </div>
+
+    </div><!-- end row 2 -->
+
+    <!-- Row 3 -->
+    <div class="product-row">
+
+      <!-- Alyx Bracelet -->
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <img src="https://image.goat.com/transform/v1/attachments/product_template_pictures/images/042/966/749/original/592099_00.png.png?width=750" alt="Alyx 1017 Bracelet">
+          <div class="product-badge">1017 Alyx 9SM</div>
+          <div class="product-number">05</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">1017 Alyx 9SM</div>
+          <h3 class="product-name">Rollercoaster Bracelet</h3>
+          <p class="product-desc">Знаковый браслет Alyx с фигурной пряжкой-роллеркостером из нержавеющей стали. Матовое чёрное покрытие, тканевый ремень с бесклеевой фиксацией. Дизайн Мэтью Уильямса, вдохновлённый аттракционами Six Flags.</p>
+          <div class="product-specs">
+            <div class="spec-item"><div class="spec-key">Металл</div><div class="spec-val">Нержавеющая сталь</div></div>
+            <div class="spec-item"><div class="spec-key">Ремень</div><div class="spec-key">Нейлон 20 мм</div></div>
+            <div class="spec-item"><div class="spec-key">Покрытие</div><div class="spec-val">Matte Black</div></div>
+            <div class="spec-item"><div class="spec-key">Размер</div><div class="spec-val">One Size (рег.)</div></div>
+          </div>
+          <div class="product-price">€ 290</div>
+        </div>
+      </div>
+
+      <!-- Blumarine Glasses -->
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <img src="https://media-assets.grailed.com/prd/listing/temp/6709fdb34c9341d1b302340c527aa6d9?auto=format" alt="Blumarine 827 Sunglasses">
+          <div class="product-badge">Blumarine</div>
+          <div class="product-number">06</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Blumarine</div>
+          <h3 class="product-name">Очки BL 827</h3>
+          <p class="product-desc">Оправа 827 от Blumarine — ультрадекоративная butterfly-форма с бабочками по углам оправы. Ацетат итальянского производства, линзы с UV400-защитой. Женственность через гиперболу — манифест нового романтизма.</p>
+          <div class="product-specs">
+            <div class="spec-item"><div class="spec-key">Материал</div><div class="spec-val">Итальянский ацетат</div></div>
+            <div class="spec-item"><div class="spec-key">Форма</div><div class="spec-val">Butterfly</div></div>
+            <div class="spec-item"><div class="spec-key">Линзы</div><div class="spec-val">UV 400</div></div>
+            <div class="spec-item"><div class="spec-key">Декор</div><div class="spec-val">Butterfly motif</div></div>
+          </div>
+          <div class="product-price">€ 420</div>
+        </div>
+      </div>
+
+    </div><!-- end row 3 -->
+
+    <!-- Row 4 — дополнительные позиции -->
+    <div class="product-row">
+
+      <!-- Rick Owens Drkshdw pants -->
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <img src="https://image.goat.com/transform/v1/attachments/product_template_additional_pictures/images/098/660/760/original/1382796_01.jpg.jpeg?width=750" alt="Rick Owens DRKSHDW">
+          <div class="product-badge">Rick Owens</div>
+          <div class="product-number">07</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Rick Owens DRKSHDW</div>
+          <h3 class="product-name">Drawstring Cargo</h3>
+          <p class="product-desc">Cargo-брюки из линии DRKSHDW с асимметричным кроем, карманами-накладками и шнуровкой на талии. Тяжёлый хлопок-твил, глухой чёрный. Прямой наследник культурного нигилизма Рика Оуэнса.</p>
+          <div class="product-specs">
+            <div class="spec-item"><div class="spec-key">Ткань</div><div class="spec-val">Cotton twill 10 oz</div></div>
+            <div class="spec-item"><div class="spec-key">Крой</div><div class="spec-val">Relaxed / Astric</div></div>
+            <div class="spec-item"><div class="spec-key">Карманы</div><div class="spec-val">6 накладных</div></div>
+            <div class="spec-item"><div class="spec-key">Размеры</div><div class="spec-val">XS — XXL</div></div>
+          </div>
+          <div class="product-price">€ 640</div>
+        </div>
+      </div>
+
+      <!-- Maison Margiela Tabi -->
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <img src="https://image.goat.com/transform/v1/attachments/product_template_pictures/images/034/104/871/original/S57WS0252_P1875_T8013.png.png?width=750" alt="Maison Margiela Tabi">
+          <div class="product-badge">Margiela</div>
+          <div class="product-number">08</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Maison Margiela</div>
+          <h3 class="product-name">Tabi Derby</h3>
+          <p class="product-desc">Классические дерби Tabi с расщеплённым носком — главный архетип Мартина Маржелы, появившийся в 1988 году. Телячья кожа, кожаная подошва, культовый раздвоенный силуэт, бросающий вызов анатомии.</p>
+          <div class="product-specs">
+            <div class="spec-item"><div class="spec-key">Материал</div><div class="spec-val">Телячья кожа</div></div>
+            <div class="spec-item"><div class="spec-key">Подошва</div><div class="spec-val">Натуральная кожа</div></div>
+            <div class="spec-item"><div class="spec-key">Особенность</div><div class="spec-val">Split toe</div></div>
+            <div class="spec-item"><div class="spec-key">Размеры</div><div class="spec-val">36 — 46</div></div>
+          </div>
+          <div class="product-price">€ 870</div>
+        </div>
+      </div>
+
+    </div><!-- end row 4 -->
+
+  </div><!-- /products -->
+</section>
+
+<!-- FEATURED FULL-WIDTH -->
+<section id="featured" style="padding: 0 2rem 6rem; max-width: 1400px; margin: 0 auto;">
+  <div class="section-header" style="padding-top: 2rem;">
+    <div class="section-label">Hero Drop</div>
+    <h2 class="section-title">Хайлайт сезона</h2>
+  </div>
+
+  <div class="featured-card">
+    <div class="featured-image">
+      <img src="https://image.goat.com/transform/v1/attachments/product_template_additional_pictures/images/084/940/799/original/1004911_01.jpg.jpeg?width=750" alt="Balenciaga Defender">
+    </div>
+    <div class="featured-content">
+      <div>
+        <div class="featured-label">№ 01 Hero Item — SS 2025</div>
+        <h3 class="featured-title">Balenciaga<br>Defender Boot</h3>
+        <p class="featured-sub">Ботинок, ставший символом новой архитектурной обуви. Демна Гвасалия превратил тактическую подошву в предмет высокой моды — Defender продолжает оставаться культовым со дня релиза коллекции.</p>
+      </div>
+      <div>
+        <div class="specs-full">
+          <div class="spec-row">
+            <div class="spec-row-key">Дизайнер</div>
+            <div class="spec-row-val">Demna Gvasalia</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row-key">Бренд</div>
+            <div class="spec-row-val">Balenciaga (Paris)</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row-key">Верх</div>
+            <div class="spec-row-val">Зернистая кожа кал. 1.6 мм</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row-key">Подошва</div>
+            <div class="spec-row-val">Монолитный EVA 55 мм</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row-key">Фурнитура</div>
+            <div class="spec-row-val">Металлические люверсы</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row-key">Страна производства</div>
+            <div class="spec-row-val">Испания</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-row-key">Цена</div>
+            <div class="spec-row-val" style="color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.1rem;">€ 1 150</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="border-top: 1px solid var(--border-dim); padding: 5rem 4rem; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+  <div>
+    <div class="section-label" style="text-align:left; margin-bottom: 1.5rem;">О нас</div>
+    <h2 class="section-title" style="text-align:left; margin-bottom: 1.5rem;">Curated<br><em style="font-style:italic; color:var(--gold);">Darkness</em></h2>
+    <p style="font-size:0.85rem; color:var(--cream-dim); line-height:1.9; max-width:480px;">
+      Obsidian — это не магазин. Это редакция. Мы отбираем только те вещи, которые определяют эпоху: деструктивный люкс, постсоветский андерграунд, парижский авангард. Каждый дроп — это точка зрения, а не каталог.
+    </p>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-dim);">
+    <div style="background: var(--bg); padding: 2rem;">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--gold); margin-bottom:0.25rem;">8</div>
+      <div style="font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; color:var(--cream-dim); text-transform:uppercase;">брендов</div>
+    </div>
+    <div style="background: var(--bg); padding: 2rem;">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--gold); margin-bottom:0.25rem;">SS25</div>
+      <div style="font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; color:var(--cream-dim); text-transform:uppercase;">сезон</div>
+    </div>
+    <div style="background: var(--bg); padding: 2rem;">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--gold); margin-bottom:0.25rem;">100%</div>
+      <div style="font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; color:var(--cream-dim); text-transform:uppercase;">оригиналы</div>
+    </div>
+    <div style="background: var(--bg); padding: 2rem;">
+      <div style="font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--gold); margin-bottom:0.25rem;">4+</div>
+      <div style="font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; color:var(--cream-dim); text-transform:uppercase;">страны</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Obsidian</div>
+  <div class="footer-copy">© 2025 Obsidian Curated. Все права защищены.</div>
+  <div style="font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--gold-dim);">SS / 2025</div>
+</footer>
+
+</body>
+</html>
